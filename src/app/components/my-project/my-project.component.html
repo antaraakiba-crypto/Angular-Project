@@ -1,0 +1,13 @@
+<div style="text-align:center; margin-top:50px;">
+  <h2>{{ projectName }}</h2>
+
+  <div *ngIf="isEditing; else viewMode">
+    <input [(ngModel)]="projectName" placeholder="Edit project name" />
+    <button (click)="save()">Save</button>
+  </div>
+
+  <ng-template #viewMode>
+    <p>This is your project placeholder. You can edit the name or save changes.</p>
+    <button (click)="edit()">Edit</button>
+  </ng-template>
+</div>

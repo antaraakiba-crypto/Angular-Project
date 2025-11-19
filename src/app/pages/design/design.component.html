@@ -1,0 +1,57 @@
+<div class="design-container">
+  <h2>Room Designer</h2>
+
+  <div class="color-picker">
+    <label for="roomColor">Choose Background Color:</label>
+    <input type="color" id="roomColor" [(ngModel)]="selectedColor" />
+  </div>
+
+  <div class="furniture-section">
+    <div class="furniture-box">
+      <h3>Bedroom Furniture</h3>
+      <div class="furniture-list">
+        <div
+          *ngFor="let item of bedroomFurniture"
+          class="furniture-item"
+          draggable="true"
+          (dragstart)="onDragStart(item)"
+        >
+          <img [src]="item.image" alt="{{ item.name }}" />
+          <p>{{ item.name }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="furniture-box">
+      <h3>Kitchen Furniture</h3>
+      <div class="furniture-list">
+        <div
+          *ngFor="let item of kitchenFurniture"
+          class="furniture-item"
+          draggable="true"
+          (dragstart)="onDragStart(item)"
+        >
+          <img [src]="item.image" alt="{{ item.name }}" />
+          <p>{{ item.name }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="room-area"
+    [style.background-color]="selectedColor"
+    (dragover)="$event.preventDefault()"
+    (drop)="onDrop($event)"
+  >
+    <div
+      *ngFor="let item of roomItems"
+      class="draggable-item"
+      cdkDrag
+      [cdkDragFreeDragPosition]="{ x: item.x, y: item.y }"
+      (cdkDragEnded)="onDragEnd($event, item)"
+    >
+      <img [src]="item.image" alt="{{ item.name }}" />
+    </div>
+  </div>
+</div>

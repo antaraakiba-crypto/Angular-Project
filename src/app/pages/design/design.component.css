@@ -1,0 +1,98 @@
+.design-container {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.furniture-section {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.furniture-box {
+  background: #f4f4f4;
+  border-radius: 12px;
+  padding: 15px;
+  width: 240px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.furniture-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.furniture-item {
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  cursor: grab;
+  transition: transform 0.2s;
+  width: 90px; 
+}
+
+.furniture-item:hover {
+  transform: scale(1.05);
+}
+
+.furniture-item img {
+  width: 60px; 
+  height: 60px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 5px auto;
+}
+
+.furniture-item p {
+  font-size: 13px;
+  margin: 0;
+  color: #333;
+  font-weight: 500;
+}
+
+.room-area {
+  position: relative;
+  margin: 0 auto;
+  width: 90%;
+  height: 600px;
+  border: 3px dashed #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+  background-color: #ffffff;
+}
+
+
+.draggable-item {
+  position: absolute;
+  cursor: move;
+  z-index: 10; 
+}
+
+.draggable-item img {
+  width: 80px;  
+  height: 80px;
+  object-fit: contain;
+}
+.color-picker {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.color-picker label {
+  margin-right: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.color-picker input[type="color"] {
+  width: 50px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+}

@@ -1,0 +1,29 @@
+<section class="ai-idea-page">
+  <div class="ai-container">
+    <h1>AI Idea <span>Generator</span></h1>
+    <p class="subtext">
+      Describe your vision — for example, <em>"modern kitchen with marble counters"</em> —
+      and let AI bring you stunning room design ideas instantly.
+    </p>
+
+    <div class="ai-input-box">
+      <input
+        type="text"
+        [(ngModel)]="userPrompt"
+        placeholder="Type your idea here (e.g. cozy minimalist bedroom)..."
+      />
+      <button (click)="generateIdea()">✨ Generate</button>
+    </div>
+
+    <div class="ai-output" *ngIf="aiResponse">
+      <h2>✨ Your AI Design Idea</h2>
+      <p>{{ aiResponse }}</p>
+    </div>
+
+    <div class="idea-showcase">
+      <img src="assets/ai-idea/bedroom.jpg" alt="AI Room" />
+      <img src="assets/ai-idea/kitchen.jpg" alt="AI Kitchen" />
+      <img src="assets/ai-idea/living.jpg" alt="AI Living Room" />
+    </div>
+  </div>
+</section>
